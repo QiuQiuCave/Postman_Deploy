@@ -1,0 +1,54 @@
+{
+  "format": "forehand_three_bottle_50hz_v1",
+  "frequency_hz": 50,
+  "arrays": {
+    "time_s": {
+      "shape": [
+        12595
+      ],
+      "dtype": "float64"
+    },
+    "qpos": {
+      "shape": [
+        12595,
+        85
+      ],
+      "dtype": "float64"
+    },
+    "qvel": {
+      "shape": [
+        12595,
+        80
+      ],
+      "dtype": "float64"
+    },
+    "phase": {
+      "shape": [
+        12595
+      ],
+      "dtype": "<U18"
+    },
+    "qdes": {
+      "shape": [
+        12595,
+        28
+      ],
+      "dtype": "float64"
+    },
+    "hand_commands": {
+      "shape": [
+        12595,
+        2
+      ],
+      "dtype": "int64"
+    }
+  },
+  "semantics": {
+    "time_s": "Absolute simulation time, beginning at the completed-box boundary.",
+    "qpos": "Actual MuJoCo generalized positions in scene.xml order; root quaternion wxyz.",
+    "qvel": "Actual MuJoCo generalized velocities in scene.xml order.",
+    "phase": "Controller phase active at this sample.",
+    "qdes": "Executed physical body joint position targets in radians: legs[0:12], waist[12:14], left arm[14:21], right arm[21:28].",
+    "hand_commands": "Left/right hand commands. 0=open, 1=closed; the right hand remains open."
+  }
+}

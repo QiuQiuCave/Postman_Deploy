@@ -1,0 +1,49 @@
+{
+  "status": "Validated: complete continuous simulation and exact clean-controller reproduction.",
+  "source_physics": "Selected continuous post-putdown three-can rollout",
+  "original_putdown_state_sha256": "8c494093deff16f4653ebd2e1132dac75d479afd0001064be1f9d63d7b8de86a",
+  "files": {
+    "putdown_controller.json": {
+      "sha256": "d97f0bc7f89c7b0cc51c73c45302b2787375f5131c4cfc5eb7cbc1f618f244b0",
+      "bytes": 123400
+    },
+    "putdown.npz": {
+      "sha256": "9c8487fa16463acec635fe8748cb32cd0d0f49841d3eb912b383044459539cd1",
+      "bytes": 31945
+    },
+    "recipe.json": {
+      "sha256": "59d5ab0b309fa9ea580ae2f31da3d21d73268b6bb0a9c6dd774c39f577782215",
+      "bytes": 5792
+    },
+    "scene.xml": {
+      "sha256": "aa6f16bc7f7c96b86046e6d2a57ee22ed1a6e5c425fa3d1269c1fce2b8215e02",
+      "bytes": 217962
+    },
+    "third_wrist.npz": {
+      "sha256": "41d0495161d5101f12b0c01547882f6d3349e33f8e460cc96b2c4eb5120f5b11",
+      "bytes": 200411
+    }
+  },
+  "artifacts": {
+    "demonstration_50hz.npz": {
+      "sha256": "035e25371258e2e830b24cfe96689469a21b093a58a79ef3f8d0f3a74721d986",
+      "bytes": 17499117
+    },
+    "DATA_SCHEMA.json": {
+      "sha256": "d596fbf8c57516512692623b356ca409c88324ff2e93f2069213b458f4a14bf9",
+      "bytes": 1215
+    },
+    "validation.json": {
+      "sha256": "8ca1fadeb84dfdc8460caccfbd5fefe9b494b3fcfe6818cf34038379a242508f",
+      "bytes": 5875
+    },
+    "video_4x.mp4": {
+      "sha256": "bc180216ffaba0165e03cd77d44a62298c05e9b27acee6f04ed4e95caca58beb",
+      "bytes": 13908544
+    },
+    "video_1x.mp4": {
+      "sha256": "2eeb0d14311b46d20c02e1f000ae8fd7758b9c8525a064de654d3166b2fa5784",
+      "bytes": 40183104
+    }
+  }
+}

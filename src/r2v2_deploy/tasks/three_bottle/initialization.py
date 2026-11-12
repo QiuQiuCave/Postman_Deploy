@@ -21,7 +21,7 @@ from .resources import resource
 from . import geometry
 
 
-def initialize(self):
+def initialize(self, scene_path=None):
     self.contact_descent_speed = 0.04
     self.contact_descent_key = None
     self.contact_descent_hold = None
@@ -370,7 +370,7 @@ def initialize(self):
             ]["sha256"]
         ):
             raise ValueError("Frozen model checksum differs")
-    self.model = mujoco.MjModel.from_xml_path(str(resource("scene.xml")))
+    self.model = mujoco.MjModel.from_xml_path(str(scene_path or resource("scene.xml")))
     self.hand_cfg = json.loads(resource("hands.json").read_text())
     (self.data, self.scratch) = (mujoco.MjData(self.model), mujoco.MjData(self.model))
     initialize_robot(self.model, self.data, self.hand_cfg)
@@ -642,7 +642,7 @@ def initialize(self):
         for loaded_route_g in range(self.model.ngeom)
         if self.model.geom(loaded_route_g).name.startswith("rack_")
     }
-    assert len(self.rack_geoms) == 7
+    assert {self.model.geom(f"rack_level_{level}").id for level in range(3)} <= self.rack_geoms
     body_control.configure_loaded_route_commanded(self)
     self.branch_initial_time = 0.0
     self.shelf_layout = shelf_layout

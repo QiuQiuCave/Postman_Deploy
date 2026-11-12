@@ -1,0 +1,234 @@
+{
+  "result": "Three consecutive left-hand pickups and shelf placements completed.",
+  "scope": "Continuous simulation from the completed-box boundary.",
+  "physical_start_s": 92.08100000007562,
+  "physical_duration_s": 251.89999999870219,
+  "sample_count_50hz": 12595,
+  "completed_bottle_ids_zero_based": [
+    0,
+    2,
+    1
+  ],
+  "hand_assignment": [
+    "left",
+    "left",
+    "left"
+  ],
+  "handoffs": 0,
+  "runtime_state_writes": 0,
+  "scene": {
+    "table_top_m": 0.86,
+    "crate_dimensions_m": [
+      0.52,
+      0.6,
+      0.13
+    ],
+    "can_height_m": 0.12,
+    "crate_floor_m": 0.005,
+    "rim_above_can_top_m": 0.005,
+    "shelf_top_m": 1.05
+  },
+  "extraction_milestones": [
+    {
+      "time_s": 122.42000000022048,
+      "bottle": 0,
+      "event": "actual_single_hand_extraction",
+      "rim_clearance_m": 0.09839025472285834,
+      "handoffs": 0
+    },
+    {
+      "time_s": 201.66000000059884,
+      "bottle": 2,
+      "event": "actual_single_hand_extraction",
+      "rim_clearance_m": 0.09968579692844304,
+      "handoffs": 0
+    },
+    {
+      "time_s": 299.1799999998372,
+      "bottle": 1,
+      "event": "actual_single_hand_extraction",
+      "rim_clearance_m": 0.08150521510404118,
+      "handoffs": 0
+    }
+  ],
+  "shelf_release_and_hands_clear_milestones": [
+    {
+      "time_s": 155.7000000003794,
+      "bottle": 0,
+      "event": "shelf_placed_released_hands_clear",
+      "upward_N": 0.9803051688059429,
+      "tilt_deg": 0.0013191957727312171,
+      "handoffs": 0
+    },
+    {
+      "time_s": 251.80000000083825,
+      "bottle": 2,
+      "event": "shelf_placed_released_hands_clear",
+      "upward_N": 0.9803956285040801,
+      "tilt_deg": 0.001860769057996908,
+      "handoffs": 0
+    },
+    {
+      "time_s": 343.9799999987778,
+      "bottle": 1,
+      "event": "shelf_placed_released_hands_clear",
+      "upward_N": 0.9804143636406677,
+      "tilt_deg": 0.0014012524693536813,
+      "handoffs": 0
+    }
+  ],
+  "final_inventory": [
+    {
+      "id": 1,
+      "position_m": [
+        -0.5956715918031321,
+        2.1618203244121865,
+        1.1099930484793588
+      ],
+      "quaternion_wxyz": [
+        0.7302576260124174,
+        1.1782490603012549e-05,
+        6.412826472238878e-06,
+        0.6831718667149272
+      ],
+      "pose_source": "Current physical free-joint qpos; raw contact/velocity sample convention unchanged",
+      "tilt_deg": 0.0015371966297045986,
+      "linear_speed_mps": 0.00017520071326190218,
+      "angular_speed_radps": 0.002973209191992307,
+      "upward_N": {
+        "crate": 0.0,
+        "shelf": 0.9810775838785785,
+        "left": 0.0,
+        "right": 0.0,
+        "floor": 0.0
+      },
+      "contacts": [
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1"
+      ]
+    },
+    {
+      "id": 2,
+      "position_m": [
+        -0.3906162462352189,
+        2.127068108286445,
+        1.1099928696001713
+      ],
+      "quaternion_wxyz": [
+        0.483048429271057,
+        1.2255139877096336e-05,
+        4.301989343121863e-06,
+        0.8755936356610121
+      ],
+      "pose_source": "Current physical free-joint qpos; raw contact/velocity sample convention unchanged",
+      "tilt_deg": 0.0014883476277460434,
+      "linear_speed_mps": 8.955530318735514e-05,
+      "angular_speed_radps": 0.001520797207412667,
+      "upward_N": {
+        "crate": 0.0,
+        "shelf": 0.9818394073300523,
+        "left": 0.0,
+        "right": 0.0,
+        "floor": 0.0
+      },
+      "contacts": [
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1"
+      ]
+    },
+    {
+      "id": 3,
+      "position_m": [
+        -0.8813138478504927,
+        2.126234282843457,
+        1.10999310504576
+      ],
+      "quaternion_wxyz": [
+        0.8392179562100052,
+        1.5512719430410942e-05,
+        -3.5923096830720576e-07,
+        0.543795202014441
+      ],
+      "pose_source": "Current physical free-joint qpos; raw contact/velocity sample convention unchanged",
+      "tilt_deg": 0.0017781063505217835,
+      "linear_speed_mps": 1.7236998778912168e-05,
+      "angular_speed_radps": 0.00030593238779736494,
+      "upward_N": {
+        "crate": 0.0,
+        "shelf": 0.9806043957402277,
+        "left": 0.0,
+        "right": 0.0,
+        "floor": 0.0
+      },
+      "contacts": [
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1",
+        "rack_level_1"
+      ]
+    }
+  ],
+  "complete_clean_controller_reproduction": {
+    "frames": 12595,
+    "all_arrays_exact": true,
+    "arrays": {
+      "time_s": true,
+      "qpos": true,
+      "qvel": true,
+      "phase": true,
+      "qdes": true,
+      "hand_commands": true
+    },
+    "demonstration_sha256": "035e25371258e2e830b24cfe96689469a21b093a58a79ef3f8d0f3a74721d986"
+  },
+  "portable_git_export_startup": {
+    "passed": true,
+    "frames": 50,
+    "exact_prefix_match": {
+      "time_s": true,
+      "qpos": true,
+      "qvel": true,
+      "phase": true,
+      "qdes": true,
+      "hand_commands": true
+    },
+    "legacy_project_reads": [],
+    "wrist_reference_resolved_inside_checkout": true
+  },
+  "runtime": {
+    "python": "3.12",
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "onnxruntime": "1.29.0",
+    "ruckig": "0.12.2"
+  },
+  "videos": {
+    "video_4x.mp4": {
+      "sha256": "bc180216ffaba0165e03cd77d44a62298c05e9b27acee6f04ed4e95caca58beb",
+      "bytes": 13908544,
+      "speed": 4,
+      "duration_s": 63.0,
+      "frames": 1575,
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    },
+    "video_1x.mp4": {
+      "sha256": "2eeb0d14311b46d20c02e1f000ae8fd7758b9c8525a064de654d3166b2fa5784",
+      "bytes": 40183104,
+      "speed": 1,
+      "duration_s": 251.92,
+      "frames": 6298,
+      "width": 1280,
+      "height": 720,
+      "fps": 25
+    }
+  }
+}

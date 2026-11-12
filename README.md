@@ -13,7 +13,12 @@
 
 ## Current Deployment-Machine Entry Point
 
-The complete **three-bottle Loco + IK workflow** covers box transport, three bottle
+The latest **three-bottle forehand workflow** continuously picks, carries, shelves,
+and releases all three bottles using the left hand, with zero handovers, in
+251.90 seconds from the completed-box snapshot. Code, scene, snapshot, 50 Hz data,
+and 1×/4× videos are included in Git. Start with [the forehand guide](docs/r2v2_forehand_three_bottle.md).
+
+The original complete **three-bottle Loco + IK workflow** covers box transport, three bottle
 pickups and shelf placements, two returns, and the final retreat. Code, runtime
 models, the full 901.80-second 50 Hz demonstration, and a 4× video are included in
 Git. Start with [the three-bottle guide](docs/r2v2_three_bottle.md).

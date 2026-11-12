@@ -737,10 +737,11 @@ def initial_layout_load_place_initialization(self, path):
     self.initial_three = self.all_bottles()
     crate_R = self.scratch.xmat[self.crate_body].reshape(3, 3)
     crate_p = self.scratch.xpos[self.crate_body]
+    half_xy = self.model.geom_size[self.model.geom("crate_bottom").id, :2]
     for b in self.initial_three:
         local = crate_R.T @ (np.asarray(b["position_m"]) - crate_p)
         assert (
-            abs(local[0]) < 0.12 and abs(local[1]) < 0.18 and (0.06 < local[2] < 0.07)
+            np.all(np.abs(local[:2]) + .024 < half_xy) and (0.06 < local[2] < 0.07)
         ), local
     self.multi_events.append(
         dict(

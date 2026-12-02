@@ -15,7 +15,7 @@
 
 在同一个 MuJoCo 场景中，1 号使用 Reach 取放箱、DR025 Loco 负载行走。2 号接手后，使用 DR025 Loco 控制腿腰、双臂 IK 取放三瓶。完整仿真历时 329.981 秒，结束时三瓶均由货架独立承重，双手已撤离。
 
-- **看演示**　[双机三瓶全流程视频（4 倍速，84.52 秒）](docs/media/dual_dr025_4x.mp4)
+- **看演示**　[下载 1080p 高清版](https://github.com/QiuQiuCave/Postman_Deploy/releases/download/dr025-dual-demo-1080p/dual-dr025-three-bottle-1080p-4x.mp4) · [观看 720p 版](docs/media/dual_dr025_4x.mp4)（均为 4 倍速，84.52 秒）
 - **复现流程**　[中文运行与渲染说明](docs/r2v2_dual_three_bottle.md) · [仿真入口](deploy_mujoco/r2v2_dual_three_bottle.py) · [双机协作控制](src/r2v2_deploy/tasks/three_bottle/dual_robot.py)
 - **模型与渲染**　[DR025 Loco 推理权重（ONNX）](policy/r2v2_skills/dr025_nolinvel/policy.onnx) · [视频渲染脚本](tools/render_dual_robot.py)
 

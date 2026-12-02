@@ -2,7 +2,7 @@
 
 1 号从取箱台搬起装有三瓶货物的箱子，把箱子放到接收台，然后退回取箱区待机。2 号在箱子放稳、1 号撤手让行后上前，依次用左手、左手和右手把三瓶货物转运到货架。两台机器人和所有货物在同一个 MuJoCo 世界中连续运动。
 
-[观看四倍速全流程视频（84.52 秒）](media/dual_dr025_4x.mp4)
+[下载 1080p 高清视频](https://github.com/QiuQiuCave/Postman_Deploy/releases/download/dr025-dual-demo-1080p/dual-dr025-three-bottle-1080p-4x.mp4) · [观看 720p 视频](media/dual_dr025_4x.mp4)（均为 4 倍速，84.52 秒）
 
 ## 安装与运行
 
@@ -52,4 +52,11 @@ ONNX 的 SHA-256 为 `352ae8f61b3cd9200f30ac103f9418aa23c553bbd188114b4574781986
   --look lab --view oblique --speed 4 --output output/dual_dr025/dual_dr025_4x.mp4
 ```
 
-左侧是两台机器人的斜前方全景，右侧跟随当前操作。视频为 1280 × 720、25 帧/秒，末尾保留 2 秒货架定格。使用 `--speed 1` 可渲染原速版本，输出文件名请另选新名字。
+默认输出 1280 × 720。要复现 Release 中的高清版，可用同一份记录按 1920 × 1080 原生渲染。
+
+```bash
+.venv-three-bottle/bin/python tools/render_dual_robot.py output/dual_dr025 \
+  --height 1080 --speed 4 --output output/dual_dr025/dual-dr025-three-bottle-1080p-4x.mp4
+```
+
+左侧是两台机器人的斜前方全景，右侧跟随当前操作。两版都是 25 帧/秒，末尾保留 2 秒货架定格。使用 `--speed 1` 可渲染原速版本，输出文件名请另选新名字。

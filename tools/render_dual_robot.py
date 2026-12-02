@@ -16,7 +16,7 @@ import numpy as np
 from factory_look import load_factory_model, write_png
 from lab_look import load_lab_model
 
-WIDTH, HEIGHT = 1280, 720
+LAYOUT_WIDTH, LAYOUT_HEIGHT = 1280, 720
 SHELF_PHASES = {'OPEN', 'WITHDRAW', 'SETTLE'}
 LOOK_PALETTES = {
     'original': ([21, 27, 34], [65, 79, 94]),
@@ -98,7 +98,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 class DualFrames:
-    def __init__(self, scene, look='original', view='standard'):
+    def __init__(self, scene, look='original', view='standard', height=LAYOUT_HEIGHT):
         self.look = look
         if look == 'lab':
             self.model = load_lab_model(scene)
@@ -108,8 +108,25 @@ class DualFrames:
             self.model = mujoco.MjModel.from_xml_path(str(scene))
         self.data = mujoco.MjData(self.model)
         self.chests = [self.model.body(name).id for name in ('waist_pitch_link', 'b_waist_pitch_link')]
-        self.main = mujoco.Renderer(self.model, height=532, width=778)
-        self.detail = mujoco.Renderer(self.model, height=532, width=448)
+        self.height = height
+        self.width = LAYOUT_WIDTH * height // LAYOUT_HEIGHT
+
+        # Lay out both camera viewports on the final pixel grid before rendering.
+        def span(start, stop):
+            return slice(round(start * height / LAYOUT_HEIGHT), round(stop * height / LAYOUT_HEIGHT))
+
+        self.panel_rows = span(101, 633)
+        self.main_cols = span(18, 796)
+        self.detail_cols = span(814, 1262)
+        self.divider = (span(66, 67), span(22, 1258))
+        panel_height = self.panel_rows.stop - self.panel_rows.start
+        main_width = self.main_cols.stop - self.main_cols.start
+        detail_width = self.detail_cols.stop - self.detail_cols.start
+        buffer = self.model.vis.global_
+        buffer.offwidth = max(buffer.offwidth, main_width, detail_width)
+        buffer.offheight = max(buffer.offheight, panel_height)
+        self.main = mujoco.Renderer(self.model, height=panel_height, width=main_width)
+        self.detail = mujoco.Renderer(self.model, height=panel_height, width=detail_width)
         self.wide = mujoco.MjvCamera()
         self.wide.lookat[:] = [-.22, 1.13, .77]
         self.wide.distance, self.wide.azimuth, self.wide.elevation = 4.9, 144, -24
@@ -182,14 +199,14 @@ class DualFrames:
             self.close.azimuth = 263 if shelf_view else (221 if can == 1 else 238)
         self.main.update_scene(self.data, camera=self.wide)
         self.add_chest_numbers(self.main.scene)
-        image = np.empty((HEIGHT, WIDTH, 3), dtype=np.uint8)
+        image = np.empty((self.height, self.width, 3), dtype=np.uint8)
         background, divider = LOOK_PALETTES[self.look]
         image[:] = background
-        image[101:633, 18:796] = self.main.render()
+        image[self.panel_rows, self.main_cols] = self.main.render()
         self.detail.update_scene(self.data, camera=self.close)
         self.add_chest_numbers(self.detail.scene)
-        image[101:633, 814:1262] = self.detail.render()
-        image[66:67, 22:1258] = divider
+        image[self.panel_rows, self.detail_cols] = self.detail.render()
+        image[self.divider] = divider
         return image
 
 
@@ -201,6 +218,8 @@ def main():
     parser.add_argument('--look', choices=('original', 'factory', 'lab'), default='lab')
     parser.add_argument('--view', choices=VIEW_TITLES, default='oblique',
                         help='Select the camera in the main panel.')
+    parser.add_argument('--height', type=int, choices=(720, 1080), default=LAYOUT_HEIGHT,
+                        help='Output height in pixels for native 16:9 rendering.')
     parser.add_argument('--preview-at', type=float)
     args = parser.parse_args()
     out = args.output.resolve()
@@ -214,7 +233,7 @@ def main():
     if not np.allclose(np.diff(data['time_s']), .02, rtol=0., atol=1e-8):
         parser.error('Expected a continuous 50Hz recording')
     scene = (args.run / 'scene.xml').resolve()
-    renderer = DualFrames(scene, args.look, args.view)
+    renderer = DualFrames(scene, args.look, args.view, args.height)
     try:
         def frame(i):
             return renderer.frame(*(data[k][i] for k in ('time_s', 'qpos', 'qvel', 'stage', 'phase', 'active_can_index')))
@@ -239,9 +258,9 @@ def main():
         with tempfile.TemporaryDirectory(prefix='dual-robot-video-') as tmp:
             subtitles(Path(tmp) / 'labels.ass', cues, frame_count / 25, args.speed, args.look, args.view)
             ffmpeg = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-n', '-filter_threads', '1',
-                      '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{WIDTH}x{HEIGHT}', '-r', '25',
+                      '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{renderer.width}x{renderer.height}', '-r', '25',
                       '-i', '-', '-vf', 'ass=labels.ass', '-c:v', 'libx264', '-preset', 'fast',
-                      '-crf', '19', '-threads', '3', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)]
+                      '-crf', '16' if args.height == 1080 else '19', '-threads', '3', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)]
             with subprocess.Popen(ffmpeg, cwd=tmp, stdin=subprocess.PIPE) as process:
                 try:
                     for i in chosen:
@@ -256,7 +275,8 @@ def main():
                 if process.wait():
                     raise RuntimeError('FFmpeg video encoding failed')
         out.with_suffix('.mp4.json').write_text(json.dumps(dict(
-            frames=frame_count, speed=args.speed, video_seconds=frame_count / 25, look=args.look, view=args.view,
+            width=renderer.width, height=renderer.height, frames=frame_count, speed=args.speed,
+            video_seconds=frame_count / 25, look=args.look, view=args.view,
             recording_sha256=hashlib.sha256(recording.read_bytes()).hexdigest(),
             scene_sha256=hashlib.sha256(scene.read_bytes()).hexdigest(), terminal_hold_frames=end_frames,
         ), indent=2) + '\n')

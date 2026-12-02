@@ -8,6 +8,8 @@ import mujoco
 import numpy as np
 from . import geometry
 from .forehand_phases import PICK_PHASES
+from .idle_right_trajectory import apply_idle_right_offset
+from . import direct_empty_return
 
 
 def torso_command(self, legs):
@@ -71,6 +73,8 @@ def torso_command(self, legs):
         )
         if fraction >= 1.0:
             self.torso_release_start = None
+    if self.candidate.get('repeat_match_first_torso', False):
+        return legs
     if not True:
         return legs
     if not self.completed and (not False):
@@ -159,6 +163,8 @@ def send(self, goals, twist):
         twist = np.r_[body[:2, :2].T @ world, yaw_rate]
         if hasattr(self, "adjust_standing_twist"):
             twist = self.adjust_standing_twist(twist)
+    if hasattr(self,'base_hold_command'):
+        twist=self.base_hold_command(twist)
     s.loco.command[:] = twist
     height = 0.82
     pick_height = self.pick_height()
@@ -187,6 +193,8 @@ def send(self, goals, twist):
             )
         )
         height = low_height + (0.82 - low_height) * fraction
+    if hasattr(self,'standing_height'):
+        height=self.standing_height(height)
     s.loco.pose_command[:] = [
         height,
         self.candidate.get("return_pitch", 0.12)
@@ -211,7 +219,7 @@ def send(self, goals, twist):
             ].copy()
             self.idle_tuck_start = float(s.data.time)
         idle_side = "right" if self.side == "left" else "left"
-        target = np.array({}.get(idle_side, self.candidate["idle_tuck_joint_q"]))
+        target = np.array(self.candidate.get("idle_tuck_joint_q_by_side", {}).get(idle_side, self.candidate["idle_tuck_joint_q"]))
         fraction = geometry.smoothstep(
             (float(s.data.time) - self.idle_tuck_start) / 6.0
         )
@@ -224,12 +232,53 @@ def send(self, goals, twist):
             * s.scratch.qfrc_bias[s.mapping.dofs[14:][idle_slice]]
             / s.native.kp[14:][idle_slice]
         )
+    apply_idle_right_offset(self, arms)
+    direct_empty_return.apply_arms(self, arms)
+    direct_empty_return.apply_early_fold(self, arms)
+    direct_empty_return.hold_continuing_idle(self, arms)
     s.executed = np.r_[legs, arms]
     s.native.q_des = s.executed.copy()
     s.policy.q_des = s.executed.copy()
 
 
+def native_yaw_command(config, heading_error, angular_velocity, moving):
+    """Map heading feedback to the calibrated native Loco yaw input.
+
+    A nonzero neutral may be needed with an asymmetric arm posture. Keep
+    the existing native input cap; this function never sets body state.
+    """
+    cap = float(config.get('cap', .15))
+    gain = float(config.get('gain', 1.2))
+    damping = float(config.get('damping', 0.))
+    bias = float(config.get('bias', 0.)) if moving or config.get('stationary_bias', False) else 0.
+    if not np.isfinite([cap, gain, damping, bias]).all() or not 0. <= cap <= .6 or damping < 0.:
+        raise ValueError('Loaded yaw feedback exceeds finite native control bounds')
+    command = gain*heading_error+bias
+    if damping:
+        command -= damping*angular_velocity
+    return float(np.clip(command, -cap, cap))
+
+
+def loaded_heading_command(self, config, heading_error, angular_velocity, moving):
+    """Reuse the established standing-pick inverse map and parking hysteresis."""
+    if not config.get('standing_pick_map', False):
+        return native_yaw_command(config, heading_error, angular_velocity, moving)
+    park = float(config.get('park_deg', 1.))
+    unpark = float(config.get('unpark_deg', 2.5))
+    if not 0. < park < unpark <= 10.:
+        raise ValueError('Loaded heading parking must stay within10deg')
+    if abs(heading_error) < np.deg2rad(park):
+        self.loaded_heading_parked = True
+    elif abs(heading_error) > np.deg2rad(unpark):
+        self.loaded_heading_parked = False
+    if getattr(self, 'loaded_heading_parked', False):
+        return 0.
+    rate = np.clip(2*heading_error-.3*angular_velocity, -.1, .1)
+    return float(min(.4,4*rate) if rate>0 else max(-.8,-.48+4*rate))
+
+
 def walk(self, target):
+    persistent_yaw = None
     body = self.body_frame()
     error = target - body[:2, 3]
     now = float(self.s.data.time)
@@ -278,28 +327,70 @@ def walk(self, target):
     else:
         velocity = body[:2, :2].T @ error
         distance = np.linalg.norm(error)
-        if distance > 0.035:
-            if self.completed and self.index in self.candidate.get(
+        final_approach = bool(getattr(self, 'first_transport_approached', False))
+        approach_settings = self.candidate.get('loaded_final_approach_by_can', {}).get(str(self.index), {}) if final_approach else {}
+        deadband = float(approach_settings.get('deadband_m', .035))
+        speed_floor = float(approach_settings.get('speed_floor_mps', .15))
+        if not .015 <= deadband <= .035 or not .15 <= speed_floor <= .18:
+            raise ValueError('Final approach settings outside established local command bounds')
+        if distance > deadband:
+            if self.index in self.candidate.get(
                 "world_walk_cans", []
             ):
                 world = error / distance * max(0.15, min(0.18, 1.2 * distance))
                 twist[:2] = body[:2, :2].T @ world
             else:
                 twist[:2] = np.where(
-                    np.abs(velocity) > 0.025,
+                    np.abs(velocity) > min(.025, deadband),
                     np.sign(velocity)
-                    * np.maximum(0.15, np.minimum(0.18, 1.2 * np.abs(velocity))),
+                    * np.maximum(speed_floor, np.minimum(0.18, 1.2 * np.abs(velocity))),
                     0.0,
                 )
-        twist[2] = np.clip(1.2 * heading_error, -0.15, 0.15)
+        yaw_gain = self.candidate.get('first_loaded_yaw_gain', 1.2) if not self.completed else 1.2
+        twist[2] = np.clip(yaw_gain * heading_error, -0.15, 0.15)
+        yaw_control = self.candidate.get('loaded_yaw_control_by_can', {}).get(str(self.index))
+        if yaw_control is not None:
+            twist[2] = loaded_heading_command(self, yaw_control, heading_error,
+                self.s.scratch.qvel[5], np.linalg.norm(twist[:2]) > .05)
+            if yaw_control.get('keep_feedback_at_arrival', False):
+                persistent_yaw = twist[2]
+        if self.index in self.candidate.get('loaded_arrival_zero_yaw_cans', []):
+            if distance < .045:
+                self.loaded_yaw_arrival_parked = True
+            elif distance > .08:
+                self.loaded_yaw_arrival_parked = False
+            if getattr(self, 'loaded_yaw_arrival_parked', False):
+                twist[2] = 0.
+        if self.index in self.candidate.get('loaded_arrival_park_xy_cans', []):
+            park_radius = float(approach_settings.get('park_radius_m', .045))
+            if not .02 <= park_radius <= .045:
+                raise ValueError('XY park radius must stay within the original arrival zone')
+            if distance < park_radius:
+                self.loaded_xy_arrival_parked = True
+            elif distance >= .045:
+                # Resume correction outside the unchanged arrival circle.
+                # A wider parking hysteresis can otherwise latch zero input
+                # just outside acceptance and prevent any further approach.
+                self.loaded_xy_arrival_parked = False
+            if getattr(self, 'loaded_xy_arrival_parked', False):
+                # Stop issuing the minimum walking speed inside the existing
+                # arrival zone, so the unchanged velocity/stability gate can pass.
+                twist[:2] = 0.
+        if (self.index in self.candidate.get('loaded_final_approach_zero_yaw_cans', [])
+                and getattr(self, 'first_transport_approached', False)):
+            twist[2] = 0.
+        if not self.completed and self.candidate.get("first_loaded_start_ramp_s", 0) > 0:
+            twist *= geometry.smoothstep(
+                (now - self.phase_start) / self.candidate["first_loaded_start_ramp_s"]
+            )
         if self.completed:
             delay = self.candidate.get("loaded_start_wait_s", 0.0)
             if now - self.phase_start < delay:
                 twist[:] = 0.0
-            elif 0 > 0:
+            elif self.candidate.get('loaded_start_ramp_s_by_can', {}).get(str(self.index), 0.) > 0:
                 twist *= geometry.smoothstep(
                     (now - self.phase_start - delay)
-                    / self.candidate["loaded_start_ramp_s"]
+                    / self.candidate['loaded_start_ramp_s_by_can'][str(self.index)]
                 )
         reached = (
             np.linalg.norm(error) < 0.045
@@ -321,6 +412,14 @@ def walk(self, target):
                 )
                 if brake_age > 2.5 and distance > 0.045:
                     self.loaded_arrival_since = None
+    arrival_zero = (self.index in self.candidate.get('loaded_final_zero_priority_cans', [])
+        and (getattr(self, 'loaded_yaw_arrival_parked', False)
+             or getattr(self, 'first_transport_approached', False)))
+    if persistent_yaw is not None and not arrival_zero:
+        # Brake horizontal walking without switching off the heading servo.
+        # Ramping a calibrated raw neutral through zero can command the wrong
+        # physical turn, so only XY follows the legacy arrival/start ramps.
+        twist[2] = persistent_yaw
     self.stable_since = (
         (now if self.stable_since is None else self.stable_since) if reached else None
     )

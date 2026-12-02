@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import mujoco
 import numpy as np
-from . import geometry
+from . import geometry, natural_idle
 from .forehand_phases import PICK_PHASES
 
 
@@ -16,7 +16,8 @@ def object_feedback(self, target):
 
 
 def lift_goal_override(self, elapsed, duration):
-    if self.completed and self.phase in PICK_PHASES and self.pick_reference_path():
+    if ((self.completed or self.candidate.get('first_measured_reference', False))
+            and self.phase in PICK_PHASES and self.pick_reference_path()):
         if getattr(self, "measured_ref_path", None) != self.pick_reference_path():
             with np.load(self.pick_reference_path()) as z:
                 self.measured_reference = {k: z[k].copy() for k in z.files}
@@ -31,6 +32,14 @@ def lift_goal_override(self, elapsed, duration):
             )
             k = ids[j]
             self.grasp_q = ref["arm_qpos"][k].copy()
+            posture_delta = self.candidate.get('descending_arm_prior_delta_by_can', {}).get(str(self.index))
+            if posture_delta is not None and self.phase == 'DESCEND':
+                delta = np.asarray(posture_delta, dtype=float)
+                if delta.shape != (7,) or not np.isfinite(delta).all() or np.max(abs(delta)) > .5:
+                    raise ValueError('Descending IK prior adjustment exceeds .5rad')
+                # Only the numerical redundancy preference changes. The world
+                # wrist target, online IK and actuator limits remain in force.
+                self.grasp_q += natural_idle.blend(elapsed/3.)*delta
             target = ref["wrist"][k].copy()
             target[:3, 3] += self.reference_shift
             local_offset = np.array(

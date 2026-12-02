@@ -1,0 +1,87 @@
+{
+  "interface_version": "r2v2-loco-nolinvel-v1",
+  "status": "reference_only_openmind_and_hardware_unverified",
+  "checkpoint_sha256": "3aa6db28ac98b0360000bb51212bf6c94386b49f3fe7a9b8d9783fb496585c1d",
+  "policy_sha256": "352ae8f61b3cd9200f30ac103f9418aa23c553bbd188114b4574781986be32a6",
+  "manifest_sha256": "12b502f585472a54d8fbe2d8e18f86d087b8ae8b1449ac0fd1573391617e6a77",
+  "policy_hz": 50,
+  "imu_callback_hz_reported_by_company": 200,
+  "actuator_send_hz": null,
+  "input_dtype": "float32",
+  "input_shape": [
+    1,
+    820
+  ],
+  "output_shape": [
+    1,
+    14
+  ],
+  "observation_slices": {
+    "base_ang_vel": [
+      0,
+      30
+    ],
+    "projected_gravity": [
+      30,
+      60
+    ],
+    "joint_pos": [
+      60,
+      340
+    ],
+    "joint_vel": [
+      340,
+      620
+    ],
+    "actions": [
+      620,
+      760
+    ],
+    "command": [
+      760,
+      790
+    ],
+    "base_pose_command": [
+      790,
+      820
+    ]
+  },
+  "gyro": {
+    "frame": "base_link",
+    "unit": "rad/s"
+  },
+  "quaternion": {
+    "rotation": "base_link_to_world",
+    "world": "right-handed, Z up",
+    "order": "caller must specify wxyz or xyzw"
+  },
+  "joint_feedback": {
+    "unit": "rad,rad/s",
+    "space": "URDF joint space"
+  },
+  "commands": {
+    "frame": "base_link",
+    "order": [
+      "vx",
+      "vy",
+      "wz"
+    ],
+    "units": [
+      "m/s",
+      "m/s",
+      "rad/s"
+    ]
+  },
+  "base_pose_command": [
+    0.82,
+    0.0,
+    0.0
+  ],
+  "joint_command_order": "same as joint_names passed to LocoInterface",
+  "desired_joint_velocity": 0,
+  "feedforward_torque": 0,
+  "gains": "simulation reference; company must confirm hardware applicability",
+  "parallel_ankle_conversion_owner": "company Openmind deployment",
+  "history_reset": "policy entry only; retain on velocity command change",
+  "watchdog_and_motor_io_owner": "company Openmind deployment"
+}

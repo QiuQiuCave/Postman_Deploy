@@ -1949,8 +1949,10 @@ def control_step(self):
                     self.scratch, advance_reference=False, update_history=True
                 )
             elif hybrid:
+                split = getattr(self, "hybrid_split", 14)
                 desired = np.r_[
-                    self.loco.act(self.scratch), self.policy.act(self.scratch)[14:]
+                    self.loco.act(self.scratch)[:split],
+                    self.policy.act(self.scratch)[split:],
                 ]
             else:
                 desired = np.r_[self.loco.act(self.scratch), self.arm_hold]

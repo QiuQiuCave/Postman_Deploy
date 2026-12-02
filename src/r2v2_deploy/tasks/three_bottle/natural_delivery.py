@@ -198,6 +198,7 @@ class NaturalDelivery(NaturalPick):
                     "shelf_stand_y_by_can", {}
                 ).get(str(self.index), self.candidate.get("later_shelf_stand_y", 1.66))
             self.loaded_arrival_since = None
+            self.loaded_yaw_arrival_parked = False
             self.loaded_aisle_pending = False
             aisle_y = {}.get(self.side)
             if self.completed and aisle_y is not None:
@@ -262,13 +263,18 @@ class NaturalDelivery(NaturalPick):
             str(self.index)
         )
         if palm_clear is not None:
+            clear_lift = float(self.candidate.get('withdraw_clear_lift_m_by_can', {}).get(str(self.index), .06))
+            final_lift = float(self.candidate.get('withdraw_final_lift_m_by_can', {}).get(str(self.index), .02))
+            if (not np.isfinite([clear_lift, final_lift]).all()
+                    or not 0. <= clear_lift <= .06 or not 0. <= final_lift <= .02):
+                raise ValueError('Empty-hand withdrawal lifts must stay inside original0–60/0–20mm bounds')
             self.withdraw_midpoint = self.from_goal.copy()
             self.withdraw_midpoint[:3, 3] += float(palm_clear) * self.from_goal[
                 :3, 1
-            ] + np.array([0, 0, 0.06])
+            ] + np.array([0, 0, clear_lift])
             self.phase_target = self.withdraw_midpoint.copy()
             self.phase_target[:3, 3] += -0.17 * self.initial_base[:3, 0] + np.array(
-                [0, 0, 0.02]
+                [0, 0, final_lift]
             )
         else:
             self.phase_target[:3, 3] += -0.17 * self.initial_base[:3, 0] + np.array(
@@ -445,19 +451,35 @@ class NaturalDelivery(NaturalPick):
             "WITHDRAW": 4.0,
             "SETTLE": 2.0,
         }.get(self.phase, 1.0)
+        duration = self.candidate.get("delivery_durations_by_can", {}).get(
+            str(self.index), {}
+        ).get(self.phase, duration)
         if self.completed and self.phase == "UPRIGHT":
             duration = 4.0
         palm_withdraw = self.phase == "WITHDRAW" and str(
             self.index
         ) in self.candidate.get("withdraw_palm_clear_by_can", {})
         if palm_withdraw:
-            duration = 6.0
+            retract_duration = float(self.candidate.get(
+                'empty_withdraw_retract_s_by_can', {}).get(str(self.index), 4.0))
+            if not np.isfinite(retract_duration) or not 2.0 <= retract_duration <= 4.0:
+                raise ValueError('Empty withdrawal retraction must remain within2–4s')
+            # Keep the original first2s palm-separation path and all final
+            # tracking/contact/support gates. Only the empty retraction is timed.
+            duration = 2.0 + retract_duration
         if self.phase in {"WALK_TO_SHELF", "RETURN", "RETURN_APPROACH"}:
             if self.phase == "WALK_TO_SHELF":
                 wanted = body @ self.carry_frame
                 wanted[:3, :3] = geometry.rotation_z(self.upright_yaw)
                 goals[self.side_index] = self.object_feedback(wanted)
             (twist, reached) = self.walk(self.walk_target)
+            if (self.phase=='RETURN'
+                    and len(self.completed) in self.candidate.get('continuous_empty_return_after_counts', [])
+                    and np.linalg.norm(self.walk_target-body[:2,3]) < .065
+                    and body[1,3]<1.60):
+                # This is the aisle guide; the following stance phase retains
+                # the final position, velocity, heading and arm-settling gates.
+                reached=True
             if reached:
                 if self.phase == "WALK_TO_SHELF" and getattr(
                     self, "loaded_aisle_pending", False
@@ -509,7 +531,7 @@ class NaturalDelivery(NaturalPick):
                     else geometry.mix_transform(
                         self.withdraw_midpoint,
                         target,
-                        geometry.smoothstep((elapsed - 2.0) / 4.0),
+                        geometry.smoothstep((elapsed - 2.0) / retract_duration),
                     )
                 )
             if self.phase in {"UPRIGHT", "CARRY_RETRACT", "SHELF_ALIGN"}:

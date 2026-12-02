@@ -21,7 +21,7 @@ from .resources import resource
 from . import geometry
 
 
-def initialize(self, scene_path=None):
+def initialize(self, scene_path=None, *, initial_base_x=-0.3):
     self.contact_descent_speed = 0.04
     self.contact_descent_key = None
     self.contact_descent_hold = None
@@ -374,7 +374,7 @@ def initialize(self, scene_path=None):
     self.hand_cfg = json.loads(resource("hands.json").read_text())
     (self.data, self.scratch) = (mujoco.MjData(self.model), mujoco.MjData(self.model))
     initialize_robot(self.model, self.data, self.hand_cfg)
-    self.initial_base_x = -0.3
+    self.initial_base_x = float(initial_base_x)
     if self.initial_base_x:
         self.data.qpos[
             self.model.joint("floating_base_joint").qposadr[0]

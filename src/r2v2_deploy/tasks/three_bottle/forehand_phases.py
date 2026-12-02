@@ -5,6 +5,7 @@ PICK_PHASES = {
     "PREPARE_ABOVE",
     "TILT_DOWN",
     "DESCEND",
+    "SEAT_OPEN",
     "CLOSE",
     "PROBE",
     "EXTRACT",

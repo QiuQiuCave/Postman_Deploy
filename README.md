@@ -13,7 +13,9 @@
 
 ## Current Deployment-Machine Entry Point
 
-The latest **three-bottle forehand workflow** continuously picks, carries, shelves,
+The **dual-robot DR025 workflow** uses Reach and Loco to deliver a crate, then a second robot uses Loco and arm IK to place all three bottles on the shelf. The [reproduction guide](docs/r2v2_dual_three_bottle.md) includes the command and acceptance criteria.
+
+The **single-robot three-bottle forehand workflow** continuously picks, carries, shelves,
 and releases all three bottles using the left hand, with zero handovers, in
 251.90 seconds from the completed-box snapshot. Code, scene, snapshot, 50 Hz data,
 and 1×/4× videos are included in Git. Start with [the forehand guide](docs/r2v2_forehand_three_bottle.md).

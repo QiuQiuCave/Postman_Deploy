@@ -145,8 +145,16 @@ class NaturalPick:
                 "TURN_TO_STATION",
                 "EMPTY_READY",
             }
+            shoulder_minimum = self.candidate.get('active_shoulder_roll_min_by_can', {}).get(str(self.index))
+            minimum_phases=self.candidate.get('active_shoulder_roll_min_phases_by_can',{}).get(str(self.index))
+            if minimum_phases is not None and self.phase not in minimum_phases:
+                shoulder_minimum=None
+            if active_task and shoulder_minimum is not None:
+                if side != 'left':
+                    raise ValueError('Shoulder minimum is a left-arm planning constraint')
+                low[1] = max(low[1], shoulder_minimum)
             prior = self.grasp_q if active_task else s.scratch.qpos[pos]
-            q = prior.copy() if active_task else out[select].copy()
+            q = np.clip(prior, low, high) if active_task else out[select].copy()
             wrist = s.model.body(side + "_hand_roll_link").id
             position_goal = goals[side_i, :3, 3].copy()
             feedback_phases = {}.get(
@@ -398,6 +406,8 @@ class NaturalPick:
         if (getattr(self, "completed", []) and hold_later) and hasattr(self, "send"):
             self.send(goals, twist)
             return
+        if hasattr(self, 'base_hold_command'):
+            twist = self.base_hold_command(twist)
         s.loco.command[:] = twist
         s.loco.pose_command[:] = [
             self.pick_height() if getattr(self, "completed", []) else 0.82,

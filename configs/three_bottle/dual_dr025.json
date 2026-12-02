@@ -1,0 +1,1204 @@
+{
+  "box": {
+    "width": 0.44,
+    "initial_backoff": 0.09,
+    "home_lift": 0.1,
+    "back_speed": 0.2,
+    "back_distance": 0.55,
+    "carry_pitch_deg": 0.0,
+    "carry_compact": 0.06,
+    "back_acceleration": 0.04,
+    "turn_ramp_s": 2.0,
+    "turn_vx": 0.125,
+    "yaw_cap": 0.15,
+    "yaw_floor": 0.15,
+    "turn_heading_deg": 85.0,
+    "destination_y": 2.08,
+    "destination_top": 0.86,
+    "lower_retract": 0.06,
+    "shelf_top": 1.05,
+    "open_clear_scale": 0.6,
+    "clearance_blend_s": 1.0
+  },
+  "bottles": {
+    "table_top": 0.86,
+    "crate_length": 0.44,
+    "crate_height": 0.13,
+    "crate_width": 0.44,
+    "bottle_spacing": 0.14,
+    "bottle_index": 0,
+    "side": "left",
+    "advance": 0.32,
+    "arm_qpos": [
+      -0.3835760157043029,
+      0.3886576607571252,
+      -1.2000551811169387,
+      0.6959960792975948,
+      -0.2234289708464528,
+      -0.729999335416225,
+      1.0132389635510013
+    ],
+    "object_to_wrist": [
+      [
+        0.9801793387518835,
+        0.019588115288694027,
+        -0.1971414964520657,
+        -0.12597794982989097
+      ],
+      [
+        -0.07002688859569677,
+        0.9651181619531162,
+        -0.2522759765452246,
+        0.07707185070494396
+      ],
+      [
+        0.1853232277873685,
+        0.26108090548272134,
+        0.9473605765677584,
+        0.015122504347447129
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pregrasp_height": 0.14,
+    "world_offset": [
+      0,
+      0,
+      0
+    ],
+    "three_bottles": true,
+    "handle_standoff": 0.06,
+    "pick_order": [
+      0,
+      2,
+      1
+    ],
+    "can_sides": {
+      "0": "left",
+      "1": "right",
+      "2": "left"
+    },
+    "can_relations": {
+      "2": [
+        [
+          0.9825527059315647,
+          -0.06460201364807164,
+          -0.17440401342623066,
+          -0.1322158200901313
+        ],
+        [
+          0.01566784315193441,
+          0.9631528127067579,
+          -0.2684980038399349,
+          0.06579886725713237
+        ],
+        [
+          0.1853232277873685,
+          0.26108090548272134,
+          0.9473605765677584,
+          0.015122504347447129
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "1": [
+        [
+          0.9825527059315647,
+          -0.06460201364807164,
+          -0.17440401342623066,
+          -0.1322158200901313
+        ],
+        [
+          0.01566784315193441,
+          0.9631528127067579,
+          -0.2684980038399349,
+          0.06579886725713237
+        ],
+        [
+          0.1853232277873685,
+          0.26108090548272134,
+          0.9473605765677584,
+          0.015122504347447129
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "destination_depth": 0.52,
+    "can_seeds": {
+      "0": [
+        -0.36321541718547873,
+        0.02255324997136394,
+        -0.9561343863681966,
+        1.1628097155293677,
+        0.15916570787491813,
+        -0.7376962476404682,
+        0.9704560047969094
+      ]
+    },
+    "natural_controller": true,
+    "return_yaw_gain": 4.0,
+    "return_yaw_cap": 0.6,
+    "return_stand_y": 1.94,
+    "later_pick_height": 0.82,
+    "max_bottles": 3,
+    "rack_style": "four_post",
+    "table_thickness": 0.01,
+    "shelf_top": 1.05,
+    "table_clear_base_y": 1.84,
+    "pick_heading_degs": {
+      "2": 92.0,
+      "1": 92.0
+    },
+    "repeat_first_approach": true,
+    "return_pitch": 0.0,
+    "later_contact_pose_tolerance_m": 0.006,
+    "contact_angle_tolerance_deg": 8.0,
+    "pick_torso_bias": -0.22,
+    "later_close_can_in_hand": [
+      0.12553,
+      -0.045,
+      -0.02
+    ],
+    "inactive_open_thumb": 1.45,
+    "later_idle_hand_body_xyz": [
+      0.12,
+      -0.25,
+      0.4
+    ],
+    "idle_tuck_joint_q": [
+      0.1666744066937454,
+      -0.28021414558914065,
+      0.13444606205102952,
+      -0.7368032447791982,
+      0.30012698212480843,
+      -0.09957624797951226,
+      0.06323773874875867
+    ],
+    "loaded_start_wait_s": 0.0,
+    "later_warm_start_phases": [
+      "SHELF_ALIGN",
+      "SHELF_LOWER",
+      "OPEN",
+      "WITHDRAW",
+      "SETTLE"
+    ],
+    "later_shelf_y": 2.13,
+    "later_approach_setback_y": -0.01,
+    "pick_torso_limit": 0.45,
+    "later_wrist_feedback_gain": 0.0,
+    "wrist_feedback_phases": [
+      "CLOSE"
+    ],
+    "wrist_feedback_cap_m": 0.01,
+    "extract_torso_limit": 0.35,
+    "later_shelf_stand_y": 1.72,
+    "crate_center_offset_y": 0.0,
+    "world_grasp_by_can": {
+      "1": {
+        "rotation": [
+          [
+            -0.33928072921985397,
+            -0.8668007071326725,
+            -0.36543825866258806
+          ],
+          [
+            0.9345476242165677,
+            -0.26628798025793243,
+            -0.23603273002133063
+          ],
+          [
+            0.10728152148070821,
+            -0.42160081319235065,
+            0.9004129216444723
+          ]
+        ],
+        "can_to_wrist": [
+          0.08864631011055643,
+          -0.10979532954972294,
+          0.029408131747034362
+        ]
+      },
+      "0": {
+        "rotation": [
+          [
+            0.48984133298880084,
+            -0.8227018122609271,
+            0.2884739097359511
+          ],
+          [
+            0.851880891695811,
+            0.3813325089972509,
+            -0.35900482440409803
+          ],
+          [
+            0.1853494398678106,
+            0.4216008131923512,
+            0.887636377947773
+          ]
+        ],
+        "can_to_wrist": [
+          -0.10508241307102094,
+          -0.09123675428282223,
+          0.019781861163890253
+        ]
+      }
+    },
+    "upright_axial_offset_by_can": {
+      "2": -30
+    },
+    "warm_start_phases_by_can": {
+      "2": [
+        "SHELF_ALIGN",
+        "SHELF_LOWER",
+        "OPEN",
+        "WITHDRAW",
+        "SETTLE",
+        "UPRIGHT",
+        "CARRY_RETRACT"
+      ]
+    },
+    "close_can_in_hand_by_can": {
+      "2": [
+        0.12553,
+        -0.025,
+        -0.02
+      ]
+    },
+    "close_duration_by_can": {
+      "2": 4.0,
+      "1": 4.0
+    },
+    "withdraw_palm_clear_by_can": {
+      "0": 0.08,
+      "2": 0.08,
+      "1": -0.08
+    },
+    "measured_pick_reference_by_can": {
+      "1": "@repo/assets/three_bottle/forehand/third_wrist.npz"
+    },
+    "phase_durations_by_can": {
+      "2": {
+        "PREPARE_ABOVE": 5.000000000023778,
+        "TILT_DOWN": 5.000000000023778,
+        "DESCEND": 5.280000000025115,
+        "CLOSE": 4.0000000000190035,
+        "PROBE": 3.000000000014229,
+        "EXTRACT": 5.000000000023778
+      },
+      "1": {
+        "PREPARE_ABOVE": 5.000000000023778,
+        "TILT_DOWN": 5.000000000023778,
+        "DESCEND": 5.280000000025115,
+        "CLOSE": 4.0000000000190035,
+        "PROBE": 3.000000000014229,
+        "EXTRACT": 5.000000000023778
+      },
+      "0": {
+        "PREPARE_ABOVE": 5.000000000023778,
+        "TILT_DOWN": 5.000000000023778,
+        "DESCEND": 5.280000000025115
+      }
+    },
+    "reference_wrist_local_offset_by_can": {
+      "2": [
+        -0.012,
+        -0.008,
+        0.006
+      ],
+      "0": [
+        -0.012,
+        -0.008,
+        0.006
+      ],
+      "1": [
+        -0.014,
+        0.008,
+        0.007
+      ]
+    },
+    "world_walk_cans": [
+      1
+    ],
+    "smooth_arrival_cans": [
+      2
+    ],
+    "shelf_x_by_can": {
+      "0": -0.68,
+      "2": -0.9,
+      "1": -1.18
+    },
+    "shelf_stand_y_by_can": {
+      "1": 1.66
+    },
+    "description": "Three consecutive LEFT forehand pickups and shelf placements from the completed-box snapshot.",
+    "destination_x": 0.19,
+    "destination_y": 2.08,
+    "station_shift_x": 0.0,
+    "rack_shift_x": -0.2,
+    "bottle_inset": 0.0,
+    "finger_preshape": 0.0,
+    "first_wrist_feedback": 0.4,
+    "first_approach_can_to_base": [
+      -0.04817680881309296,
+      -0.3411138201193335
+    ],
+    "first_target_yaw_deg": 79.33313135790573,
+    "first_torso_rotation": [
+      [
+        0.32552010490117844,
+        -0.9453356193633885,
+        -0.01942235999990596
+      ],
+      [
+        0.9454027815092462,
+        0.3257495309369061,
+        -0.010041105963360268
+      ],
+      [
+        0.015819039784623668,
+        -0.015093371300868129,
+        0.9997609454880041
+      ]
+    ],
+    "first_grasp_crate_rotation": [
+      [
+        0.9317825237715582,
+        0.21151419115477868,
+        -0.29503063456876333
+      ],
+      [
+        -0.31213284597202606,
+        0.8817678272967833,
+        -0.35363623288587825
+      ],
+      [
+        0.18534943986781013,
+        0.42160081319235065,
+        0.8876363779477716
+      ]
+    ],
+    "first_grasp_crate_offset": [
+      -0.11017642143113217,
+      0.08501538113495784,
+      0.019781861163890246
+    ],
+    "first_stance_crate_offset": [
+      -0.3444930392166776,
+      -0.0020467327805348623,
+      0.0
+    ],
+    "first_heading_relative_crate_deg": -2.287529341114093,
+    "first_torso_crate_rotation": [
+      [
+        0.9827473928335357,
+        0.1845118842128764,
+        -0.012764265082781513
+      ],
+      [
+        -0.18427512002216112,
+        0.9827143810522921,
+        0.01775177213209602
+      ],
+      [
+        0.015819039784623668,
+        -0.015093371300868129,
+        0.9997609454880041
+      ]
+    ],
+    "initial_left_tuck_joint_q": [
+      0.1666744066937454,
+      0.28021414558914065,
+      -0.13444606205102952,
+      -0.7368032447791982,
+      0.30012698212480843,
+      -0.09957624797951226,
+      -0.06323773874875867
+    ],
+    "first_torso_native": true,
+    "first_loco_pitch": 0.12,
+    "first_transport_extracted_pose": true,
+    "first_shelf_align_z": 1.19,
+    "delivery_durations_by_can": {
+      "0": {
+        "SHELF_ALIGN": 5.5
+      }
+    },
+    "first_transport_standard_stand": true,
+    "first_shelf_y": 2.125,
+    "first_transport_stand_y": 1.66,
+    "first_standing_base_hold": true,
+    "first_base_hold_damping": 2.0,
+    "first_base_hold_integral_scale": 0.0,
+    "first_base_hold_forward_floor": 0.2,
+    "first_base_hold_vx_cap": 0.25,
+    "first_supported_uprighting": true,
+    "first_tilted_raise_s": 3.0,
+    "first_tilted_keep_angle_deg": 22.0,
+    "first_tilted_shelf_y": 2.148,
+    "first_supported_final_tilt_deg": 3.0,
+    "first_supported_contact_pivot": true,
+    "first_supported_feedback_gain": 0.0,
+    "return_reorient_xy_damping": 1.5,
+    "return_reorient_yaw_gain": 2.0,
+    "return_reorient_yaw_cap": 0.8,
+    "return_reorient_yaw_damping": 0.3,
+    "return_reorient_ramp_s": 0.8,
+    "return_reorient_yaw_direction": 1.0,
+    "return_reorient_yaw_neutral": -0.48,
+    "return_reorient_yaw_input_scale": 4.0,
+    "return_reorient_yaw_park_deg": 1.5,
+    "repeat_first_recipe": true,
+    "native_torso_only": true,
+    "first_post_acquire_finger_offset": 0.03,
+    "first_grip_tighten_at_shelf": true,
+    "first_tilted_fixed_grip": true,
+    "first_skip_redundant_shelf_raise": true,
+    "first_tilted_clearance_m": 0.025,
+    "first_tilted_translate_s": 2.0,
+    "translated_first_reference_by_can": {
+      "2": "@repo/assets/three_bottle/dual/left_pick.npz",
+      "1": "@repo/assets/three_bottle/dual/right_pick.npz",
+      "0": "@repo/assets/three_bottle/dual/left_pick.npz"
+    },
+    "repeat_approach_pd": true,
+    "repeat_approach_brake_m": 0.015,
+    "repeat_approach_accept_m": 0.025,
+    "repeat_approach_shift_world_by_can": {
+      "2": [
+        0.04,
+        0
+      ]
+    },
+    "hold_open_seat_pose_through_grasp": true,
+    "repeat_approach_heading_offset_deg_by_can": {
+      "2": -3
+    },
+    "repeat_contact_seed_by_can": {
+      "2": [
+        -0.36321541718547873,
+        0.02255324997136394,
+        -0.9561343863681966,
+        1.1628097155293677,
+        0.15916570787491813,
+        -0.7376962476404682,
+        0.9704560047969094
+      ],
+      "1": [
+        -0.2975815386834384,
+        -0.09549228889335878,
+        1.025711298778446,
+        0.9585432938059311,
+        -0.1038159072841156,
+        -0.7258528536904725,
+        -0.7292981050071844
+      ],
+      "0": [
+        -0.37250546009755053,
+        0.05353882195522397,
+        -1.0289601878831414,
+        1.197482227981163,
+        0.18396155189010657,
+        -0.8922676474893736,
+        0.8438799150809264
+      ]
+    },
+    "loaded_start_ramp_s_by_can": {
+      "2": 1.2,
+      "1": 1.2
+    },
+    "loaded_heading_deg_by_can": {
+      "2": 71.37488305740533,
+      "1": 106.3,
+      "0": 71.37488305740533
+    },
+    "transport_stand_y_by_can": {
+      "2": 1.62,
+      "1": 1.62,
+      "0": 1.66
+    },
+    "loaded_arrival_zero_yaw_cans": [
+      2,
+      1
+    ],
+    "transport_stand_x_by_can": {
+      "2": -0.72,
+      "1": -1.16,
+      "0": -0.5
+    },
+    "transport_approach_y_by_can": {
+      "2": 1.69,
+      "1": 1.69
+    },
+    "loaded_final_approach_zero_yaw_cans": [
+      2,
+      1
+    ],
+    "supported_yaw_extra_deg_by_can": {
+      "2": 30,
+      "0": 30.0
+    },
+    "loaded_arrival_park_xy_cans": [
+      2,
+      1
+    ],
+    "loaded_final_approach_by_can": {
+      "2": {
+        "deadband_m": 0.025,
+        "speed_floor_mps": 0.15,
+        "park_radius_m": 0.025
+      },
+      "1": {
+        "deadband_m": 0.025,
+        "speed_floor_mps": 0.15,
+        "park_radius_m": 0.025
+      }
+    },
+    "repeat_grasp_seed_by_can": {
+      "1": [
+        -0.2975815386834384,
+        -0.09549228889335878,
+        1.025711298778446,
+        0.9585432938059311,
+        -0.1038159072841156,
+        -0.7258528536904725,
+        -0.7292981050071844
+      ]
+    },
+    "repeat_canonical_offset_world_by_can": {
+      "1": [
+        -0.03486321559535845,
+        -0.6009305713204071
+      ],
+      "2": [
+        -0.015448508058259147,
+        -0.601743014737198
+      ]
+    },
+    "repeat_approach_offset_world_by_can": {
+      "1": [
+        -0.045628385991566336,
+        -0.3589730883168891
+      ],
+      "2": [
+        -0.042993968429633544,
+        -0.3492272551918538
+      ]
+    },
+    "repeat_canonical_yaw_deg_by_can": {
+      "1": 87.6,
+      "2": 71.37488305740533
+    },
+    "repeat_approach_yaw_deg_by_can": {
+      "1": 83.6,
+      "2": 78.0
+    },
+    "idle_tuck_joint_q_by_side": {
+      "left": [
+        0.1666744066937454,
+        0.28021414558914065,
+        -0.13444606205102952,
+        -0.7368032447791982,
+        0.30012698212480843,
+        -0.09957624797951226,
+        -0.06323773874875867
+      ],
+      "right": [
+        0.1666744066937454,
+        -0.28021414558914065,
+        0.13444606205102952,
+        -0.7368032447791982,
+        0.30012698212480843,
+        -0.09957624797951226,
+        0.06323773874875867
+      ]
+    },
+    "table_left_front_leg_inset_m": 0.0,
+    "open_thumb_by_can": {
+      "1": 1.02,
+      "2": 1.27
+    },
+    "repeat_approach_calibrated_yaw_cans": [
+      1,
+      0
+    ],
+    "return_reorient_xy_by_can": {
+      "1": {
+        "gain": 2.0,
+        "damping": 1.5
+      }
+    },
+    "loaded_exit_y_by_can": {
+      "1": 1.55
+    },
+    "approach_braking_by_can": {
+      "0": {
+        "start_m": 0.045,
+        "duration_s": 0.4,
+        "independent_yaw": true,
+        "retry_inside_acceptance": true,
+        "accept_m": 0.03
+      }
+    },
+    "approach_decoupled_yaw_cans": [
+      0,
+      2
+    ],
+    "approach_xy_by_can": {
+      "0": {
+        "gain": [
+          2.0,
+          8.0
+        ],
+        "damping": [
+          1.5,
+          1.5
+        ],
+        "speed_limit_mps": [
+          0.05,
+          0.15
+        ]
+      }
+    },
+    "table_leg_inset_m": 0.16,
+    "approach_zero_yaw_cans": [],
+    "first_measured_reference": true,
+    "repeat_grasp_local_rotation_by_can": {
+      "0": [
+        [
+          0.9986766162861677,
+          0.04656239155197893,
+          -0.021839408787216408
+        ],
+        [
+          -0.04634820571986066,
+          0.998873131177256,
+          0.010213306942246814
+        ],
+        [
+          0.02229035463523249,
+          -0.009187573406904959,
+          0.9997093220457292
+        ]
+      ]
+    },
+    "preclose_open_seat_pose_by_can": {
+      "0": {
+        "rotation": [
+          [
+            0.461540909698387,
+            -0.8348056950476187,
+            0.30013237111456187
+          ],
+          [
+            0.8675399551694876,
+            0.3540511344871137,
+            -0.3493167908259109
+          ],
+          [
+            0.18534943986781013,
+            0.42160081319235065,
+            0.8876363779477716
+          ]
+        ],
+        "can_in_wrist": [
+          0.13408215152426858,
+          -0.05253277008362594,
+          -0.0189133363881868
+        ],
+        "arm_prior": [
+          -0.4213299669533621,
+          0.03,
+          -1.279624376272686,
+          1.312837442851828,
+          -0.038585011077629947,
+          -0.9396078618257165,
+          0.9359950189237156
+        ]
+      },
+      "2": {
+        "rotation": [
+          [
+            0.46273425209190766,
+            -0.8342767048874832,
+            0.2997655611023828
+          ],
+          [
+            0.8673220485541843,
+            0.3561069473011488,
+            -0.34776472819368875
+          ],
+          [
+            0.1833834126433363,
+            0.4209159319459652,
+            0.8883694626681758
+          ]
+        ],
+        "can_in_wrist": [
+          0.12668725522514984,
+          -0.05927559809132149,
+          -0.01890801619662188
+        ],
+        "arm_prior": [
+          -0.4023839014810877,
+          0.21629040769593513,
+          -1.3967075891426206,
+          1.1396127724464078,
+          -0.11435268167153322,
+          -0.9729509200910951,
+          0.9088174546824072
+        ]
+      },
+      "1": {
+        "rotation": [
+          [
+            -0.29182603051596023,
+            -0.8702924591469584,
+            -0.39677273528462
+          ],
+          [
+            0.9517468569130101,
+            -0.22304004115561868,
+            -0.21078676523327405
+          ],
+          [
+            0.09494992506318953,
+            -0.43914026869924044,
+            0.8933870024447719
+          ]
+        ],
+        "can_in_wrist": [
+          0.14135279973846582,
+          0.0688421180004573,
+          -0.009794332778723987
+        ],
+        "arm_prior": [
+          -0.12379743389348817,
+          -0.2850188393897358,
+          0.917498550140348,
+          0.7153098434582048,
+          -0.0528558730652166,
+          -0.5723289928538602,
+          -0.892849597017632
+        ]
+      }
+    },
+    "open_seat_can_tolerance_m_by_can": {
+      "0": 0.002,
+      "2": 0.002,
+      "1": 0.002
+    },
+    "restart_open_seat_on_resume": true,
+    "open_seat_on_close_decision_cans": [
+      2,
+      1
+    ],
+    "early_empty_arm_restore": true,
+    "early_empty_arm_restore_after_counts": [
+      1,
+      2
+    ],
+    "return_reorient_yaw_park_deg_by_can": {
+      "2": 4.0,
+      "1": 4.0
+    },
+    "return_reorient_yaw_unpark_deg_by_can": {
+      "2": 5.0,
+      "1": 5.0
+    },
+    "return_reorient_brake_heading_deg_by_can": {
+      "2": 5.0,
+      "1": 5.0
+    },
+    "settled_seat_reanchor_cans": [
+      0,
+      2,
+      1
+    ],
+    "lift_posture_prior_by_can": {
+      "2": {
+        "path": "@repo/assets/three_bottle/dual/left_arm_prior.npz",
+        "sha256": "9c0cfe3d203476bae8607ff5a9bdb15b70a105b2c5ef2921e636e34efa6cec17",
+        "offset_rad": [
+          0.0,
+          0.15,
+          -0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "world_stable_carry": true,
+    "world_stable_carry_cans": [
+      0,
+      2,
+      1
+    ],
+    "steady_carry_lift_m": 0.01,
+    "return_arrival_hold_cans": [
+      2,
+      1
+    ],
+    "natural_idle_joint_q_by_side": {
+      "right": [
+        0.4,
+        -0.15,
+        0,
+        1.0,
+        0,
+        0,
+        0
+      ],
+      "left": [
+        0.2,
+        0.15,
+        0,
+        1.0,
+        0,
+        0,
+        0
+      ]
+    },
+    "natural_idle_staged": true,
+    "natural_idle_trigger_phase": "PREPARE_ABOVE",
+    "natural_idle_clear_pitch": 0.2,
+    "natural_idle_outward_roll": 0.8,
+    "natural_idle_lower_duration_s": 12.0,
+    "natural_idle_background_lowering": true,
+    "loaded_yaw_control_by_can": {
+      "0": {
+        "cap": 0.0,
+        "gain": 1.2
+      },
+      "2": {
+        "cap": 0.0,
+        "gain": 1.2
+      },
+      "1": {
+        "gain": 1.2,
+        "bias": -0.48,
+        "cap": 0.6,
+        "stationary_bias": true,
+        "keep_feedback_at_arrival": true,
+        "standing_feedback": true,
+        "damping": 0.15,
+        "standing_pick_map": true,
+        "park_deg": 5,
+        "unpark_deg": 10
+      }
+    },
+    "transport_loco_pitch_by_can": {
+      "0": 0.08,
+      "2": 0.08,
+      "1": 0.08
+    },
+    "post_acquire_thumb_axial_delta_by_can": {
+      "0": 0.03,
+      "2": 0.03,
+      "1": 0.03
+    },
+    "tighten_on_extract_cans": [
+      0,
+      2,
+      1
+    ],
+    "held_cradle_tilt_deg_by_can": {
+      "0": 10.0,
+      "2": 10.0,
+      "1": 10.0
+    },
+    "withdraw_clear_lift_m_by_can": {
+      "2": 0.03,
+      "1": 0.03
+    },
+    "withdraw_final_lift_m_by_can": {
+      "2": 0.01,
+      "1": 0.01
+    },
+    "loaded_arrival_base_hold_cans": [],
+    "loaded_exit_continuous_cans": [
+      1
+    ],
+    "keep_idle_down_after_counts": [
+      1
+    ],
+    "reuse_settled_idle_posture": true,
+    "box_to_loco_blend_s": 0.0,
+    "box_to_loco_refresh_history": false,
+    "same_side_return_idle_shoulder_pitch_delta": 0.05,
+    "approach_native_yaw_feedback_cans": [
+      2
+    ],
+    "continuous_empty_return_after_counts": [],
+    "empty_return_pose_blend_s": 1.0,
+    "pick_stance_hold_cans": [
+      0
+    ],
+    "pick_hold_no_speed_floor_cans": [
+      0,
+      2,
+      1
+    ],
+    "pick_stance_hold_offset_world_by_can": {
+      "2": [
+        -0.014098202194143743,
+        -0.333434967116923
+      ]
+    },
+    "pick_stance_hold_heading_deg_by_can": {
+      "2": 84.50245713466084
+    },
+    "descending_arm_prior_delta_by_can": {
+      "2": [
+        0.0,
+        0.0,
+        -0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "0": [
+        0.0,
+        0.0,
+        -0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "box_to_loco_arm_blend_s": 4.0,
+    "active_shoulder_roll_min_by_can": {
+      "0": 0.03
+    },
+    "active_shoulder_roll_min_phases_by_can": {
+      "0": [
+        "SEAT_OPEN",
+        "CLOSE",
+        "PROBE",
+        "EXTRACT"
+      ]
+    },
+    "supported_final_tilt_deg_by_can": {
+      "0": 3.0
+    },
+    "loaded_final_zero_priority_cans": [
+      1
+    ],
+    "loaded_front_continuous_cans": [
+      2,
+      1
+    ],
+    "return_stopped_hold_cans": [
+      2
+    ],
+    "continuous_first_cradle_pose": true,
+    "tighten_on_probe_cans": [
+      0
+    ],
+    "post_acquire_joint_delta_by_can": {
+      "0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "continuous_cradle_pose_cans": [
+      2
+    ],
+    "empty_withdraw_retract_s_by_can": {
+      "1": 2.0
+    },
+    "pick_stance_feedback_by_can": {
+      "0": {
+        "gain": [
+          3.0,
+          2.5
+        ],
+        "damping": 0.8,
+        "integral_scale": 0.4
+      },
+      "2": {
+        "gain": [
+          3.0,
+          2.5
+        ],
+        "damping": 0.8,
+        "integral_scale": 0.4
+      },
+      "1": {
+        "gain": [
+          3.0,
+          2.5
+        ],
+        "damping": 0.8,
+        "integral_scale": 0.4
+      }
+    },
+    "quiet_stance": true,
+    "quiet_first_seat_reference": {
+      "sample_time_s": 225.42,
+      "active_can_index": 2,
+      "crate_yaw_rad": 1.4445739687087908,
+      "pose": {
+        "rotation": [
+          [
+            0.4345485164148058,
+            -0.8085896574739941,
+            0.3966741139875164
+          ],
+          [
+            0.8929719304623394,
+            0.3294251658780379,
+            -0.306724944359912
+          ],
+          [
+            0.11734018189884979,
+            0.48750571885088395,
+            0.8651990844884365
+          ]
+        ],
+        "can_in_wrist": [
+          0.1263643194550088,
+          -0.055315230543989576,
+          -0.01027660579973727
+        ],
+        "arm_prior": [
+          -0.4148951936235921,
+          0.08369605842458902,
+          -1.1568995417027015,
+          1.379126259185766,
+          0.03224497221321427,
+          -1.0036305147125235,
+          0.7085046671524422
+        ]
+      }
+    },
+    "natural_motion": true,
+    "dr025_measured_seats": {
+      "0": {
+        "source_t_s": 148.72000000034606,
+        "rotation": [
+          [
+            0.436205122273956,
+            -0.8099498708216806,
+            0.3920539478922575
+          ],
+          [
+            0.8915801430818788,
+            0.3300967831017583,
+            -0.31003380823382154
+          ],
+          [
+            0.12169609592775893,
+            0.48478585018728904,
+            0.8661251293514858
+          ]
+        ],
+        "relative_position": [
+          0.12399322414708157,
+          -0.0678459638816696,
+          -0.02511406371444994
+        ],
+        "arm_q": [
+          -0.46536910255914793,
+          0.030728709641130367,
+          -1.1336033025570975,
+          1.4089082321867525,
+          -0.00494746473331862,
+          -0.9891448134709738,
+          0.6234763554518967
+        ],
+        "crate_yaw_rad": 1.4456310450086403
+      },
+      "2": {
+        "source_t_s": 219.78000000068536,
+        "rotation": [
+          [
+            0.43508978179639735,
+            -0.8097001477520084,
+            0.3938052215331099
+          ],
+          [
+            0.8927806611580541,
+            0.33123078434502473,
+            -0.30533401147656297
+          ],
+          [
+            0.11678858179870816,
+            0.48442939447617966,
+            0.8669997629347376
+          ]
+        ],
+        "relative_position": [
+          0.1270492069648772,
+          -0.05818132552381007,
+          -0.011395483813880981
+        ],
+        "arm_q": [
+          -0.4191593303275592,
+          0.0764902312931071,
+          -1.1569934819126706,
+          1.379889103958961,
+          0.027256445176908922,
+          -1.0033016235523622,
+          0.6988293116796641
+        ],
+        "crate_yaw_rad": 1.4766556827386583
+      },
+      "1": {
+        "source_t_s": 292.6799999999909,
+        "rotation": [
+          [
+            -0.2926168291726203,
+            -0.8699269439305786,
+            -0.3969918179365506
+          ],
+          [
+            0.9515714033310796,
+            -0.22398043832040376,
+            -0.21058164120435868
+          ],
+          [
+            0.0942722421897507,
+            -0.4393857934360254,
+            0.8933380484895475
+          ]
+        ],
+        "relative_position": [
+          0.14159422209444505,
+          0.06862617318221709,
+          -0.00980948866965375
+        ],
+        "arm_q": [
+          -0.15858360605400706,
+          -0.27420418981329736,
+          0.8533956913351083,
+          0.8260126718156187,
+          0.010753609548077036,
+          -0.6079297485247968,
+          -0.9155380864595984
+        ],
+        "crate_yaw_rad": 1.4752952148051075
+      }
+    }
+  }
+}

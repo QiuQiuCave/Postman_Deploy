@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "task": "R2V2-Velocity-Flat-NoLinVel-FixedArms",
+  "policy": "policy.onnx",
+  "physics_dt": 0.005,
+  "policy_dt": 0.02,
+  "decimation": 4,
+  "base_body": "robot/base_link",
+  "imu_site": "robot/imu_in_base",
+  "angular_velocity_sensor": "robot/imu_ang_vel",
+  "quaternion_order": "wxyz",
+  "projected_gravity": "inverse(base_quaternion) * [0,0,-1]",
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_arm_pitch_joint",
+    "left_arm_yaw_joint",
+    "left_hand_pitch_joint",
+    "left_hand_roll_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_arm_pitch_joint",
+    "right_arm_yaw_joint",
+    "right_hand_pitch_joint",
+    "right_hand_roll_joint"
+  ],
+  "joint_qpos_addresses": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "joint_dof_addresses": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "actuator_ids": [
+    0,
+    2,
+    3,
+    6,
+    8,
+    9,
+    1,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    21,
+    24,
+    25,
+    17,
+    18,
+    19,
+    22,
+    23,
+    26,
+    27
+  ],
+  "actuator_names": [
+    "robot/left_hip_pitch_joint",
+    "robot/left_hip_roll_joint",
+    "robot/left_hip_yaw_joint",
+    "robot/left_knee_joint",
+    "robot/left_ankle_pitch_joint",
+    "robot/left_ankle_roll_joint",
+    "robot/right_hip_pitch_joint",
+    "robot/right_hip_roll_joint",
+    "robot/right_hip_yaw_joint",
+    "robot/right_knee_joint",
+    "robot/right_ankle_pitch_joint",
+    "robot/right_ankle_roll_joint",
+    "robot/waist_yaw_joint",
+    "robot/waist_pitch_joint",
+    "robot/left_shoulder_pitch_joint",
+    "robot/left_shoulder_roll_joint",
+    "robot/left_shoulder_yaw_joint",
+    "robot/left_arm_pitch_joint",
+    "robot/left_arm_yaw_joint",
+    "robot/left_hand_pitch_joint",
+    "robot/left_hand_roll_joint",
+    "robot/right_shoulder_pitch_joint",
+    "robot/right_shoulder_roll_joint",
+    "robot/right_shoulder_yaw_joint",
+    "robot/right_arm_pitch_joint",
+    "robot/right_arm_yaw_joint",
+    "robot/right_hand_pitch_joint",
+    "robot/right_hand_roll_joint"
+  ],
+  "stiffness": [
+    100.0,
+    100.0,
+    100.0,
+    150.0,
+    30.0,
+    30.0,
+    100.0,
+    100.0,
+    100.0,
+    150.0,
+    30.0,
+    30.0,
+    300.0,
+    300.0,
+    400.0,
+    400.0,
+    400.0,
+    160.0,
+    160.0,
+    160.0,
+    160.0,
+    400.0,
+    400.0,
+    400.0,
+    160.0,
+    160.0,
+    160.0,
+    160.0
+  ],
+  "damping": [
+    5.0,
+    5.0,
+    5.0,
+    7.0,
+    3.0,
+    3.0,
+    5.0,
+    5.0,
+    5.0,
+    7.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    10.0,
+    10.0,
+    10.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    10.0,
+    10.0,
+    10.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+  ],
+  "effort_limits": [
+    [
+      -150.0,
+      150.0
+    ],
+    [
+      -130.0,
+      130.0
+    ],
+    [
+      -130.0,
+      130.0
+    ],
+    [
+      -150.0,
+      150.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -150.0,
+      150.0
+    ],
+    [
+      -130.0,
+      130.0
+    ],
+    [
+      -130.0,
+      130.0
+    ],
+    [
+      -150.0,
+      150.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -130.0,
+      130.0
+    ],
+    [
+      -130.0,
+      130.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -75.0,
+      75.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -36.0,
+      36.0
+    ],
+    [
+      -36.0,
+      36.0
+    ]
+  ],
+  "default_joint_pos": [
+    -0.1,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.0,
+    -0.1,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "default_joint_vel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "action_joint_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "held_joint_indices": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "held_joint_references": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "action_scale": 0.25,
+  "clip_actions": null,
+  "initial_qpos": [
+    0.0,
+    0.0,
+    0.84,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.1,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.0,
+    -0.1,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_qvel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "base_pose_command": [
+    0.82,
+    0.0,
+    0.0
+  ],
+  "history": {
+    "length": 10,
+    "order": "term-major,oldest-to-newest",
+    "reset": "repeat_first_observation",
+    "terms": [
+      {
+        "name": "base_ang_vel",
+        "width": 3
+      },
+      {
+        "name": "projected_gravity",
+        "width": 3
+      },
+      {
+        "name": "joint_pos",
+        "width": 28
+      },
+      {
+        "name": "joint_vel",
+        "width": 28
+      },
+      {
+        "name": "actions",
+        "width": 14
+      },
+      {
+        "name": "command",
+        "width": 3
+      },
+      {
+        "name": "base_pose_command",
+        "width": 3
+      }
+    ]
+  },
+  "observation_transforms": {
+    "base_ang_vel": {
+      "scale": null,
+      "clip": null
+    },
+    "projected_gravity": {
+      "scale": null,
+      "clip": null
+    },
+    "joint_pos": {
+      "scale": null,
+      "clip": null
+    },
+    "joint_vel": {
+      "scale": null,
+      "clip": null
+    },
+    "actions": {
+      "scale": null,
+      "clip": null
+    },
+    "command": {
+      "scale": null,
+      "clip": null
+    },
+    "base_pose_command": {
+      "scale": null,
+      "clip": null
+    }
+  },
+  "normalization": {
+    "embedded": true,
+    "eps": 0.01
+  },
+  "deployment": {
+    "randomization": false,
+    "observation_noise": false,
+    "heading_feedback": false,
+    "external_assistance": false,
+    "physical_parameters": "nominal compiled task; training events are not run"
+  },
+  "parity": {
+    "normalizer_eps": 0.01,
+    "activation": "elu",
+    "random_samples": 32,
+    "random_max_abs_error": 9.5367431640625e-06,
+    "real_samples": 5,
+    "real_max_abs_error": 1.9073486328125e-06
+  },
+  "checkpoint": "model_249.pt",
+  "checkpoint_sha256": "3aa6db28ac98b0360000bb51212bf6c94386b49f3fe7a9b8d9783fb496585c1d"
+}

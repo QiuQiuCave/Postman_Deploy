@@ -813,6 +813,7 @@ class DualBottleController(ContinuousBottles):
 class DR025BottleController(DualBottleController):
     """Retarget measured grasps from the DR025 standing pose."""
 
+    limit_active_ik_seed = True
     quiet_first_pick_offset = np.array([-.307, -.082, 0.])
     quiet_first_pick_heading = 10.5
     quiet_first_pick_max_y = 1.685

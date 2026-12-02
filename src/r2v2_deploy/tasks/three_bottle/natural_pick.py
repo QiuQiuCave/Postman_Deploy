@@ -16,6 +16,8 @@ from . import forehand_recording
 
 
 class NaturalPick:
+    limit_active_ik_seed = False
+
     def __init__(self, world, candidate, output):
         self.s = world
         self.candidate = candidate
@@ -154,7 +156,9 @@ class NaturalPick:
                     raise ValueError('Shoulder minimum is a left-arm planning constraint')
                 low[1] = max(low[1], shoulder_minimum)
             prior = self.grasp_q if active_task else s.scratch.qpos[pos]
-            q = np.clip(prior, low, high) if active_task else out[select].copy()
+            q = prior.copy() if active_task else out[select].copy()
+            if active_task and self.limit_active_ik_seed:
+                q = np.clip(q, low, high)
             wrist = s.model.body(side + "_hand_roll_link").id
             position_goal = goals[side_i, :3, 3].copy()
             feedback_phases = {}.get(

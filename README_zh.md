@@ -1,19 +1,27 @@
 <div align="center">
-  <h1 align="center">RoboMimic Deploy - 增强版</h1>
+  <h1 align="center">R2V2 双机器人搬箱与三瓶上架</h1>
   <p align="center">
     <span>🇨🇳 中文</span> | <a href="README.md">🌎 English</a>
   </p>
 </div>
 
 <p align="center">
-  <strong>基于状态切换机制的宇树G1机器人(29自由度)多策略部署框架，集成了增强的GAE_Mimic动作跟踪能力</strong>
+  <strong>1 号搬箱并退回待机，2 号从箱中逐瓶取货、转运并放上货架。</strong>
 </p>
 
 ---
 
-## 当前部署电脑入口
+## 当前交付
 
-最新 **三瓶正手取放** 从放箱完成处连续执行取出、运输、上架和撤手，三瓶全程左手、零换手，251.90 秒。代码、场景、断点、50 Hz 示范和原速／四倍速视频均随 Git 提供，见
+在同一个 MuJoCo 场景中，1 号使用 Reach 取放箱、DR025 Loco 负载行走。2 号接手后，使用 DR025 Loco 控制腿腰、双臂 IK 取放三瓶。完整仿真历时 329.981 秒，结束时三瓶均由货架独立承重，双手已撤离。
+
+- **看演示**　[双机三瓶全流程视频（4 倍速，84.52 秒）](docs/media/dual_dr025_4x.mp4)
+- **复现流程**　[中文运行与渲染说明](docs/r2v2_dual_three_bottle.md) · [仿真入口](deploy_mujoco/r2v2_dual_three_bottle.py) · [双机协作控制](src/r2v2_deploy/tasks/three_bottle/dual_robot.py)
+- **模型与渲染**　[DR025 Loco 推理权重（ONNX）](policy/r2v2_skills/dr025_nolinvel/policy.onnx) · [视频渲染脚本](tools/render_dual_robot.py)
+
+## 其他部署流程
+
+单机器人 **三瓶正手取放** 从放箱完成处连续执行取出、运输、上架和撤手，三瓶全程左手、零换手，251.90 秒。代码、场景、断点、50 Hz 示范和原速／四倍速视频均随 Git 提供，见
 [三瓶正手取放说明](docs/r2v2_forehand_three_bottle.md)。
 
 原有 **完整三瓶 Loco＋IK 流程** 包括搬箱、三瓶取出运输上架、两次回程和最终撤离。
